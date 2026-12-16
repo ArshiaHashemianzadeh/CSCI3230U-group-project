@@ -10,6 +10,7 @@ import SongDetailPage from './pages/SongDetailPage';
 import NotFound from './pages/NotFound';
 import FavouritesPage from './components/FavouritesPage';
 import useFavourites from './hooks/useFavourites';
+import useServiceWorker from './hooks/useServiceworker';
 
 export default function App() {
   // Keeps track of what the user types in the search bar
@@ -28,6 +29,9 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  // PWA
+  useServiceWorker();
 
   return (
     <div className="app">
