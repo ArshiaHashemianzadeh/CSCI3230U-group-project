@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import SongDetail from '../components/SongDetail';
 import { getSong } from '../api/itunes';
+import { getSavedFavourite } from '../hooks/useFavourites';
+
 
 export default function SongDetailPage() {
   const { id } = useParams();
@@ -43,7 +45,11 @@ export default function SongDetailPage() {
         setSong(result);
       } catch (err) {
         if (err.name !== 'AbortError') {
-          setError(err.message);
+          
+          // Offline: a favourited song is saved on this device, so show that copy
+          const saved = getSavedFavourite(id);
+          if (saved) setSong(saved);
+          else setError(err.message);
         }
       } finally {
         if (!controller.signal.aborted) {

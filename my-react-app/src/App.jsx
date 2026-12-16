@@ -11,19 +11,23 @@ import NotFound from './pages/NotFound';
 import FavouritesPage from './components/FavouritesPage';
 import useFavourites from './hooks/useFavourites';
 import useServiceWorker from './hooks/useServiceworker';
+import useOfflineAudio from './hooks/useOfflineAudio';
+import UpdateToast from './components/UpdateToast';
+import OfflineBanner from './components/OfflineBanner';
 
 export default function App() {
   // Keeps track of what the user types in the search bar
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('All');
   const [sortOrder, setSortOrder] = useState('default');
-
+ 
   // Manage favourite songs
   const {
     favourites,
     isFavourite,
     toggleFavourite
   } = useFavourites();
+
   // start at the top of page
   const { pathname } = useLocation();
   useEffect(() => {
@@ -31,11 +35,13 @@ export default function App() {
   }, [pathname]);
 
   // PWA
-  useServiceWorker();
+  const { updateReady, applyUpdate } = useServiceWorker();
+  useOfflineAudio(favourites);
 
   return (
     <div className="app">
       <NavBar favouriteCount={favourites.length} />
+      <OfflineBanner />
 
       <main>
         <Routes>
@@ -76,6 +82,7 @@ export default function App() {
       </main>
 
       <Footer />
+      {updateReady && <UpdateToast onRefresh={applyUpdate} />}
     </div>
   );
 }
