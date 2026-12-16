@@ -768,3 +768,82 @@ footer {
 .review-form button {
   align-self: flex-start;
 }
+/* PWA: Offline banner */
+
+.offline-banner {
+  max-width: 64rem;
+  margin: 0.5rem auto 0;
+  padding: 0.75rem var(--space);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* PWA: Install and update buttons */
+
+.install-button,
+.update-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.install-button:hover,
+.update-button:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.install-button:focus-visible,
+.update-button:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* PWA: Update notification */
+
+.update-toast {
+  position: fixed;
+  right: var(--space);
+  bottom: var(--space);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  width: min(calc(100% - 2 * var(--space)), 24rem);
+  padding: var(--space);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 4px 20px var(--border);
+}
+
+.update-toast p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@media (max-width: 40rem) {
+  .update-toast {
+    right: var(--space);
+    bottom: var(--space);
+  }
+}

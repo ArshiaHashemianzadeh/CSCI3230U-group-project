@@ -1,4 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
+import InstallButton from './InstallButton';
+
 export default function NavBar({ favouriteCount }) {
   return (
     <header>
@@ -21,6 +23,7 @@ export default function NavBar({ favouriteCount }) {
             </NavLink>
           </li>
         </ul>
+        <InstallButton />
       </nav>
     </header>
   );

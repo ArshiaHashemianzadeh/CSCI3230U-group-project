@@ -1,5 +1,16 @@
 import { useState, useEffect } from 'react';
 
+//PWA 
+export function getSavedFavourite(id) {
+  try {
+    const songs = JSON.parse(localStorage.getItem('muzic-favourites')) ?? [];
+    return songs.find((song) => String(song.id) === String(id)) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+
 export default function useFavourites() {
   const [favourites, setFavourites] = useState(() => {
     try {
